@@ -1,14 +1,28 @@
 """ENIGMA — local-first password manager.
 
-Application entry point. The desktop interface will be added in a later step.
+Application entry point.
 """
 
+import sys
 
-def main() -> None:
-    """Start ENIGMA."""
-    print("ENIGMA — project scaffold is ready.")
-    print("The desktop interface is coming in the next development step.")
+from PySide6.QtWidgets import QApplication
+
+from interface.styles.theme import application_stylesheet
+from interface.windows.main_window import MainWindow
+
+
+def main() -> int:
+    """Create and run the ENIGMA desktop application."""
+    app = QApplication(sys.argv)
+    app.setApplicationName("ENIGMA")
+    app.setOrganizationName("ENIGMA")
+    app.setStyleSheet(application_stylesheet())
+
+    window = MainWindow()
+    window.show()
+
+    return app.exec()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
