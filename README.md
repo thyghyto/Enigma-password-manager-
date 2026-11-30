@@ -118,13 +118,28 @@ As bibliotecas instaladas pelo `requirements.txt` são:
 
 As dependências do sistema operacional, como `libxcb-cursor0` no Linux, não são instaladas pelo pip e precisam ser instaladas separadamente.
 
-## Futuro executável Windows (.exe)
+## Executável Windows (.exe)
 
-A intenção é disponibilizar o ENIGMA como um aplicativo Windows executável, para que seja possível abrir o programa sem instalar Python manualmente.
+O repositório já possui um workflow do **GitHub Actions** que prepara o build do ENIGMA em um ambiente Windows usando **PyInstaller**.
 
-A etapa de empacotamento será feita futuramente, provavelmente com **PyInstaller**. O executável será gerado e testado em ambiente Windows; o processo de build e os arquivos necessários serão documentados quando essa etapa começar.
+### Como gerar e baixar
 
-O pacote .exe não substitui os cuidados de segurança do aplicativo: o cofre e a criptografia precisam estar implementados e testados antes de uma versão de uso real.
+1. Abra a aba **Actions** do repositório no GitHub.
+2. Selecione **Build Windows executable**.
+3. Clique em **Run workflow** e confirme em **Run workflow**. O workflow também é acionado automaticamente quando arquivos Python, o `requirements.txt` ou o próprio workflow são alterados na branch `main`.
+4. Aguarde a execução terminar com sucesso.
+5. Abra a execução concluída e procure a seção **Artifacts**.
+6. Baixe o artefato **ENIGMA-Windows** e extraia o ZIP.
+7. Execute `ENIGMA.exe`, que estará dentro da pasta extraída.
+
+O build atual usa o modo *onedir*: mantenha todos os arquivos e pastas extraídos juntos. Não mova o executável para fora dessa pasta.
+
+### Observações
+
+- O build é feito em um runner Windows do GitHub; não é necessário compilar o .exe no Linux Mint.
+- O artefato fica disponível por 14 dias após a execução.
+- Este empacotamento é experimental e ainda precisa ser validado em diferentes computadores Windows.
+- O .exe não transforma o protótipo em um gerenciador seguro: o cofre e a criptografia ainda precisam ser implementados e testados antes de qualquer uso com credenciais reais.
 
 ## Segurança
 
