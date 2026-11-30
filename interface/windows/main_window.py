@@ -1,18 +1,19 @@
-"""Janela principal inicial do ENIGMA."""
+"""Janela principal do ENIGMA."""
 
-from PySide6.QtWidgets import QFrame, QLabel, QMainWindow, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QMainWindow, QWidget
 
+from interface.components.dashboard import Dashboard
 from interface.components.sidebar import Sidebar
 
 
 class MainWindow(QMainWindow):
-    """Estrutura principal da interface."""
+    """Janela principal da aplicação."""
 
     def __init__(self):
         super().__init__()
         self.setWindowTitle("ENIGMA — Password Manager")
-        self.resize(1100, 700)
-        self.setMinimumSize(850, 560)
+        self.resize(1180, 760)
+        self.setMinimumSize(900, 620)
 
         central = QWidget()
         root_layout = QHBoxLayout(central)
@@ -20,21 +21,10 @@ class MainWindow(QMainWindow):
         root_layout.setSpacing(0)
 
         self.sidebar = Sidebar()
+        self.sidebar.navigation_buttons["dashboard"].setProperty("active", True)
         root_layout.addWidget(self.sidebar)
 
-        content = QFrame()
-        content_layout = QVBoxLayout(content)
-        content_layout.setContentsMargins(36, 32, 36, 32)
-        content_layout.setSpacing(12)
+        self.dashboard = Dashboard()
+        root_layout.addWidget(self.dashboard, 1)
 
-        heading = QLabel("Dashboard")
-        heading.setStyleSheet("font-size: 23pt; font-weight: 600;")
-        description = QLabel("Seu espaço seguro começa aqui.")
-        description.setObjectName("muted")
-
-        content_layout.addWidget(heading)
-        content_layout.addWidget(description)
-        content_layout.addStretch()
-
-        root_layout.addWidget(content, 1)
         self.setCentralWidget(central)
