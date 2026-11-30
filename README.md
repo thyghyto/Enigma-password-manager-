@@ -2,7 +2,7 @@
 
 **ENIGMA** é um gerenciador de senhas desktop, desenvolvido em Python e pensado para funcionar localmente, sem depender de uma conta ou serviço em nuvem.
 
-O projeto está em desenvolvimento inicial. Atualmente, possui a primeira estrutura da interface gráfica, com tema escuro em grafite.
+O projeto está em desenvolvimento inicial. Atualmente, possui uma janela desktop em PySide6 com Dashboard, menu lateral e tema escuro em grafite. A navegação e o cofre ainda são elementos iniciais; o armazenamento de credenciais ainda não foi implementado.
 
 > **Aviso de segurança:** esta versão ainda NÃO é adequada para armazenar senhas reais. O cofre, a criptografia e o fluxo de desbloqueio ainda não foram implementados.
 
