@@ -1,5 +1,6 @@
 """Barra lateral de navegação do ENIGMA."""
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QVBoxLayout
 
 
@@ -33,7 +34,7 @@ class Sidebar(QFrame):
             ("settings", "Configurações"),
         ):
             button = QPushButton(label)
-            button.setCursor(__import__("PySide6.QtCore", fromlist=["Qt"]).Qt.CursorShape.PointingHandCursor)
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
             self.navigation_buttons[key] = button
             layout.addWidget(button)
 
